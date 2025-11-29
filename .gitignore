@@ -1,0 +1,17 @@
+results/
+*.log
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+connectors/
+
+
+.idea/
