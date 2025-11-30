@@ -77,7 +77,7 @@ def run_test(test_name, rate, columns, duration, burst, rewrite_batch_insert):
     
     print(f"Starting monitor (logging to {log_file})...")
     monitor_cmd = [
-        sys.executable, "monitor.py",
+        sys.executable, "src/monitor.py",
         "--interval", "5",
         "--duration", str(duration)
     ]
@@ -92,7 +92,7 @@ def run_test(test_name, rate, columns, duration, burst, rewrite_batch_insert):
     # Start producer
     print("Starting producer...")
     producer_cmd = [
-        sys.executable, "producer.py",
+        sys.executable, "src/producer.py",
         "--rate", str(rate),
         "--columns", str(columns),
         "--duration", str(duration)
@@ -193,7 +193,7 @@ def main():
     print(f"Results saved in results/{args.test_name}_*.log")
     print("")
     print("Analyze results with:")
-    print(f"  python analyze_results.py {args.test_name}")
+    print(f"  python src/analyze_results.py {args.test_name}")
     print("=" * 80)
 
 

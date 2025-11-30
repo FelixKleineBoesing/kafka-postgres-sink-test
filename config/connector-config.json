@@ -9,12 +9,12 @@
     "connection.password": "testpass",
     "auto.create": "true",
     "auto.evolve": "true",
-    "insert.mode": "insert",
+    "insert.mode": "upsert",
     "pk.mode": "record_value",
     "pk.fields": "message_id",
     "table.name.format": "test_messages",
-    "rewriteBatchInsert": "true",
-    "batch.size": "3000",
+    "rewriteBatchInsert": "false",
+    "batch.size": "2500",
     "max.retries": "10",
     "retry.backoff.ms": "3000",
     "errors.tolerance": "all",
@@ -22,4 +22,3 @@
     "errors.log.include.messages": "true"
   }
 }
-

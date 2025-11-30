@@ -20,13 +20,13 @@ This project tests the performance difference of Kafka Postgres sinks with and w
 
 **Windows (PowerShell):**
 ```powershell
-.\setup.ps1
+.\scripts\setup.ps1
 ```
 
 **Linux/Mac/WSL:**
 ```bash
-chmod +x setup.sh
-./setup.sh
+chmod +x scripts/setup.sh
+./scripts/setup.sh
 ```
 
 This will:
@@ -70,7 +70,7 @@ Wait for all services to be ready (about 30-60 seconds).
 .\venv\Scripts\Activate.ps1  # Windows
 source venv/bin/activate      # Linux/Mac
 
-python install_connector.py
+python src/install_connector.py
 ```
 
 #### 4. Create Results Directory
@@ -86,8 +86,8 @@ mkdir -p results
 #### 1. Set up Connector
 
 The connector configuration is stored in JSON files:
-- `connector-config.json` - Configuration without `rewriteBatchInsert`
-- `connector-config-with-rewrite.json` - Configuration with `rewriteBatchInsert=true`
+- `config/connector-config.json` - Configuration without `rewriteBatchInsert`
+- `config/connector-config-with-rewrite.json` - Configuration with `rewriteBatchInsert=true`
 
 ```bash
 # Activate virtual environment first
@@ -95,32 +95,32 @@ The connector configuration is stored in JSON files:
 source venv/bin/activate      # Linux/Mac
 
 # Without rewriteBatchInsert (default)
-python setup_connector.py false
+python src/setup_connector.py false
 
 # With rewriteBatchInsert
-python setup_connector.py true
+python src/setup_connector.py true
 ```
 
 You can also edit the JSON files directly and use curl:
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @connector-config.json http://localhost:8083/connectors
+curl -X POST -H "Content-Type: application/json" -d @config/connector-config.json http://localhost:8083/connectors
 ```
 
 #### 2. Start Producer
 
 Normal mode (1000 messages/minute, 5 columns):
 ```bash
-python producer.py --rate 1000 --columns 5
+python src/producer.py --rate 1000 --columns 5
 ```
 
 Burst mode (1,000,000 messages/minute):
 ```bash
-python producer.py --rate 1000 --columns 5 --burst
+python src/producer.py --rate 1000 --columns 5 --burst
 ```
 
 Custom configuration:
 ```bash
-python producer.py --rate 5000 --columns 10 --duration 300
+python src/producer.py --rate 5000 --columns 10 --duration 300
 ```
 
 **Producer Options:**
@@ -135,7 +135,7 @@ python producer.py --rate 5000 --columns 10 --duration 300
 
 In a separate terminal:
 ```bash
-python monitor.py --interval 5
+python src/monitor.py --interval 5
 ```
 
 **Monitor Options:**
@@ -149,7 +149,7 @@ python monitor.py --interval 5
 
 ### Performance Testing
 
-See [TESTING_GUIDE.md](TESTING_GUIDE.md) for detailed instructions on running performance tests.
+See [docs/TESTING_GUIDE.md](docs/TESTING_GUIDE.md) for detailed instructions on running performance tests.
 
 ### Quick Test
 
@@ -158,7 +158,7 @@ See [TESTING_GUIDE.md](TESTING_GUIDE.md) for detailed instructions on running pe
 .\venv\Scripts\Activate.ps1  # Windows
 source venv/bin/activate      # Linux/Mac
 
-python run_performance_test.py test1 --rate 1000 --columns 5 --duration 300
+python src/run_performance_test.py test1 --rate 1000 --columns 5 --duration 300
 ```
 
 This will:
@@ -173,7 +173,7 @@ This will:
 .\venv\Scripts\Activate.ps1  # Windows
 source venv/bin/activate      # Linux/Mac
 
-python analyze_results.py test1
+python src/analyze_results.py test1
 ```
 
 This will show:
@@ -185,22 +185,22 @@ This will show:
 
 **Scenario 1: Normal Load**
 ```bash
-python run_performance_test.py normal_load --rate 1000 --columns 5 --duration 300
+python src/run_performance_test.py normal_load --rate 1000 --columns 5 --duration 300
 ```
 
 **Scenario 2: High Column Count**
 ```bash
-python run_performance_test.py high_columns --rate 1000 --columns 20 --duration 300
+python src/run_performance_test.py high_columns --rate 1000 --columns 20 --duration 300
 ```
 
 **Scenario 3: Burst Mode**
 ```bash
-python run_performance_test.py burst_test --rate 1000 --columns 5 --duration 60 --burst
+python src/run_performance_test.py burst_test --rate 1000 --columns 5 --duration 60 --burst
 ```
 
 **Scenario 4: High Rate**
 ```bash
-python run_performance_test.py high_rate --rate 10000 --columns 5 --duration 300
+python src/run_performance_test.py high_rate --rate 10000 --columns 5 --duration 300
 ```
 
 ## Monitoring
@@ -259,7 +259,7 @@ Monitor logs show:
 Use the analysis script to compare performance:
 
 ```bash
-python analyze_results.py test1
+python src/analyze_results.py test1
 ```
 
 This will show:
@@ -313,16 +313,39 @@ docker logs kafka-connect
 - Adjust `messages_per_minute` to match your system capacity
 - Monitor system resources: `docker stats`
 
-## Configuration Files
+## Project Structure
 
-- `docker-compose.yml`: Service definitions
-- `init.sql`: Database initialization
-- `connector-config.json`: Connector configuration without rewriteBatchInsert
-- `connector-config-with-rewrite.json`: Connector configuration with rewriteBatchInsert
-- `setup_connector.py`: Connector setup script
-- `install_connector.py`: Connector installer
-- `producer.py`: Kafka message producer
-- `monitor.py`: Performance monitoring script
-- `run_performance_test.py`: Automated test runner
-- `analyze_results.py`: Results analysis script
+```
+postgres-sink-test/
+├── src/                    # Python source files
+│   ├── analyze_experiment.py
+│   ├── analyze_results.py
+│   ├── create_sample_data.py
+│   ├── export_metrics.py
+│   ├── install_connector.py
+│   ├── monitor.py
+│   ├── producer.py
+│   ├── run_parameter_grid.py
+│   ├── run_performance_test.py
+│   └── setup_connector.py
+├── scripts/                # Setup scripts
+│   ├── setup.sh           # Linux/Mac setup
+│   └── setup.ps1          # Windows setup
+├── docs/                   # Documentation
+│   ├── PARAMETER_ANALYSIS.md
+│   ├── PARAMETER_COMBINATIONS.md
+│   ├── PARAMETER_GRID_GUIDE.md
+│   ├── TESTING_GUIDE.md
+│   └── VISUALIZATION_GUIDE.md
+├── config/                 # Configuration files
+│   ├── connector-config.json
+│   └── connector-config-with-rewrite.json
+├── notebooks/              # Jupyter notebooks
+│   └── example_visualization.ipynb
+├── results/                # Test results (generated)
+├── docker-compose.yml      # Docker services
+├── init.sql               # Database initialization
+├── requirements.txt       # Python dependencies
+└── README.md             # This file
+```
 

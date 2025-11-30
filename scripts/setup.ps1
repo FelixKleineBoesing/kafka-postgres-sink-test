@@ -81,7 +81,7 @@ Write-Host ""
 Write-Host "Installing Postgres JDBC connector..."
 Write-Host "  This may take a few minutes..."
 & .\venv\Scripts\Activate.ps1
-python install_connector.py
+python src/install_connector.py
 Write-Host "✓ Connector installed"
 Write-Host ""
 
@@ -93,8 +93,8 @@ Write-Host ""
 
 Write-Host "=========================================="
 Write-Host "Next steps:"
-Write-Host "  1. Set up connector: python setup_connector.py"
-Write-Host "  2. Run producer: python producer.py --rate 1000 --columns 5"
-Write-Host "  3. Monitor: python monitor.py"
+Write-Host "  1. Set up connector: python src/setup_connector.py"
+Write-Host "  2. Run producer: python src/producer.py --rate 1000 --columns 5"
+Write-Host "  3. Monitor: python src/monitor.py"
 Write-Host "=========================================="
 

@@ -34,15 +34,16 @@ def wait_for_kafka_connect(url: str, max_wait: int = 60):
     return False
 
 
-def setup_connector(rewrite_batch_insert: str = "false", kafka_connect_url: str = "http://localhost:8083"):
+def setup_connector(rewrite_batch_insert: str = "false", kafka_connect_url: str = "http://localhost:8083", config_file: str = None):
     """Set up the Postgres sink connector."""
     connector_name = "postgres-sink-connector"
     
-    # Determine which config file to use
-    if rewrite_batch_insert.lower() == "true":
-        config_file = "connector-config-with-rewrite.json"
-    else:
-        config_file = "connector-config.json"
+    # Use provided config file or determine which one to use
+    if config_file is None:
+        if rewrite_batch_insert.lower() == "true":
+            config_file = "config/connector-config-with-rewrite.json"
+        else:
+            config_file = "config/connector-config.json"
     
     print(f"Setting up Postgres sink connector with rewriteBatchInsert={rewrite_batch_insert}")
     print(f"Using config file: {config_file}")
@@ -111,12 +112,18 @@ def main():
         default="http://localhost:8083",
         help="Kafka Connect URL (default: http://localhost:8083)"
     )
+    parser.add_argument(
+        "--config-file",
+        default=None,
+        help="Path to connector config JSON file (overrides rewrite_batch_insert)"
+    )
     
     args = parser.parse_args()
     
-    setup_connector(args.rewrite_batch_insert, args.url)
+    setup_connector(args.rewrite_batch_insert, args.url, args.config_file)
 
 
 if __name__ == "__main__":
     main()
+
 

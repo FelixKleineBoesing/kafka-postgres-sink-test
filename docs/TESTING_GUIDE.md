@@ -11,7 +11,7 @@ This guide explains how to run performance tests to compare the `rewriteBatchIns
 .\venv\Scripts\Activate.ps1  # Windows
 source venv/bin/activate      # Linux/Mac
 
-python run_performance_test.py test1 --rate 1000 --columns 5 --duration 300
+python src/run_performance_test.py test1 --rate 1000 --columns 5 --duration 300
 ```
 
 This runs a test with:
@@ -24,22 +24,22 @@ This runs a test with:
 
 #### 1. Normal Load Test
 ```bash
-python run_performance_test.py normal_load --rate 1000 --columns 5 --duration 300
+python src/run_performance_test.py normal_load --rate 1000 --columns 5 --duration 300
 ```
 
 #### 2. High Column Count Test
 ```bash
-python run_performance_test.py high_columns --rate 1000 --columns 20 --duration 300
+python src/run_performance_test.py high_columns --rate 1000 --columns 20 --duration 300
 ```
 
 #### 3. High Rate Test
 ```bash
-python run_performance_test.py high_rate --rate 10000 --columns 5 --duration 300
+python src/run_performance_test.py high_rate --rate 10000 --columns 5 --duration 300
 ```
 
 #### 4. Burst Mode Test
 ```bash
-python run_performance_test.py burst_test --rate 1000 --columns 5 --duration 60 --burst
+python src/run_performance_test.py burst_test --rate 1000 --columns 5 --duration 60 --burst
 ```
 
 #### 5. Comprehensive Test Suite
@@ -47,12 +47,12 @@ python run_performance_test.py burst_test --rate 1000 --columns 5 --duration 60 
 Run multiple tests with different configurations:
 
 ```bash
-python run_performance_test.py test_5cols_1k --rate 1000 --columns 5 --duration 300
-python run_performance_test.py test_5cols_10k --rate 10000 --columns 5 --duration 300
-python run_performance_test.py test_10cols_1k --rate 1000 --columns 10 --duration 300
-python run_performance_test.py test_10cols_10k --rate 10000 --columns 10 --duration 300
-python run_performance_test.py test_20cols_1k --rate 1000 --columns 20 --duration 300
-python run_performance_test.py test_20cols_10k --rate 10000 --columns 20 --duration 300
+python src/run_performance_test.py test_5cols_1k --rate 1000 --columns 5 --duration 300
+python src/run_performance_test.py test_5cols_10k --rate 10000 --columns 5 --duration 300
+python src/run_performance_test.py test_10cols_1k --rate 1000 --columns 10 --duration 300
+python src/run_performance_test.py test_10cols_10k --rate 10000 --columns 10 --duration 300
+python src/run_performance_test.py test_20cols_1k --rate 1000 --columns 20 --duration 300
+python src/run_performance_test.py test_20cols_10k --rate 10000 --columns 20 --duration 300
 ```
 
 ## Analyzing Results
@@ -65,12 +65,12 @@ After running tests, analyze the results:
 source venv/bin/activate      # Linux/Mac
 
 # Analyze a specific test
-python analyze_results.py test1
+python src/analyze_results.py test1
 
 # Analyze all tests
-python analyze_results.py normal_load
-python analyze_results.py high_columns
-python analyze_results.py high_rate
+python src/analyze_results.py normal_load
+python src/analyze_results.py high_columns
+python src/analyze_results.py high_rate
 ```
 
 ## Manual Testing Workflow
@@ -80,19 +80,19 @@ If you prefer to run tests manually:
 ### Step 1: Set up Connector (Without rewriteBatchInsert)
 
 ```bash
-python setup_connector.py false
+python src/setup_connector.py false
 ```
 
 ### Step 2: Start Monitoring (Terminal 1)
 
 ```bash
-python monitor.py --interval 5
+python src/monitor.py --interval 5
 ```
 
 ### Step 3: Start Producer (Terminal 2)
 
 ```bash
-python producer.py --rate 1000 --columns 5 --duration 300
+python src/producer.py --rate 1000 --columns 5 --duration 300
 ```
 
 ### Step 4: Check Results
@@ -104,7 +104,7 @@ docker exec postgres psql -U testuser -d testdb -c "SELECT COUNT(*) FROM test_me
 ### Step 5: Repeat with rewriteBatchInsert=true
 
 1. Clean database: `docker exec postgres psql -U testuser -d testdb -c "TRUNCATE TABLE test_messages RESTART IDENTITY;"`
-2. Set up connector: `python setup_connector.py true`
+2. Set up connector: `python src/setup_connector.py true`
 3. Run producer and monitor again
 
 ## Test Parameters

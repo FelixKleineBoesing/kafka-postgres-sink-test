@@ -80,7 +80,7 @@ echo ""
 echo "Installing Postgres JDBC connector..."
 echo "  This may take a few minutes..."
 source venv/bin/activate
-python install_connector.py
+python src/install_connector.py
 echo "✓ Connector installed"
 echo ""
 
@@ -92,8 +92,8 @@ echo ""
 
 echo "=========================================="
 echo "Next steps:"
-echo "  1. Set up connector: ./setup_connector.sh"
-echo "  2. Run producer: source venv/bin/activate && python producer.py --rate 1000 --columns 5"
-echo "  3. Monitor: source venv/bin/activate && python monitor.py"
+echo "  1. Set up connector: python src/setup_connector.py"
+echo "  2. Run producer: source venv/bin/activate && python src/producer.py --rate 1000 --columns 5"
+echo "  3. Monitor: source venv/bin/activate && python src/monitor.py"
 echo "=========================================="
 
